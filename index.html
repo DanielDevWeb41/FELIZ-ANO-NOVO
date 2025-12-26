@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Ano Novo!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        #countdown {
+            font-size: 4vw; /* Responsivo: ajusta ao tamanho da tela */
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        #message {
+            display: none;
+            font-size: 3vw;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            max-width: 80vw;
+            opacity: 0; /* Inicialmente invisível para fade-in gradual */
+            transition: opacity 2s ease-in-out; /* Transição gradual */
+        }
+
+        #message.show {
+            opacity: 1; /* Aparece gradualmente */
+        }
+
+        #message h1 {
+            font-size: 5vw;
+            margin-bottom: 20px;
+        }
+
+        #message p {
+            font-size: 2.5vw;
+            line-height: 1.5;
+        }
+
+        /* Estilos para frases pequenas flutuantes */
+        .floating-phrase {
+            position: absolute;
+            font-size: 2vw;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            animation: slideDown 8s linear forwards; /* Mais lento: 12s para descer */
+            z-index: 10;
+        }
+
+        @keyframes slideDown {
+            0% { top: -10%; opacity: 1; }
+            100% { top: 100%; opacity: 0; } /* Vai até o fundo e desaparece */
+        }
+
+        /* Estilos para fogos de artifício */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+            z-index: 5;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            #countdown {
+                font-size: 8vw;
+            }
+            #message {
+                font-size: 5vw;
+            }
+            #message h1 {
+                font-size: 10vw;
+            }
+            #message p {
+                font-size: 4vw;
+            }
+            .floating-phrase {
+                font-size: 4vw;
+            }
+        }
+
+        /* Para TVs grandes */
+        @media (min-width: 1920px) {
+            #countdown {
+                font-size: 3vw;
+            }
+            #message {
+                font-size: 2vw;
+            }
+            #message h1 {
+                font-size: 4vw;
+            }
+            #message p {
+                font-size: 1.8vw;
+            }
+            .floating-phrase {
+                font-size: 1.5vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="countdown">Contagem regressiva: 5 segundos</div>
+    <div id="message">
+        <h1>Feliz Ano Novo!</h1>
+        <p>"Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele." - Salmos 118:24</p>
+    </div>
+
+    <script>
+        // Definir o tempo alvo: 5 segundos a partir de agora
+        const targetTime = new Date(Date.now() + 5000);
+
+        // Array de frases pequenas bíblicas para aparecerem flutuando
+        const phrases = [
+            "Que a paz de Deus esteja com você!",
+            "Alegria e bênçãos para o novo ano!",
+            "Confie no Senhor em todos os seus caminhos.",
+            "O amor de Deus é eterno.",
+            "Seja forte e corajoso!",
+            "A graça de Deus é suficiente para você."
+        ];
+
+        let phraseIndex = 0;
+
+        // Função para criar e animar frases flutuantes (só de cima para baixo)
+        function showFloatingPhrase(phrase) {
+            const phraseDiv = document.createElement('div');
+            phraseDiv.className = 'floating-phrase';
+            phraseDiv.textContent = phrase;
+            document.body.appendChild(phraseDiv);
+
+            // Remover a frase após a animação (12s)
+            setTimeout(() => {
+                document.body.removeChild(phraseDiv);
+            }, 6000);
+        }
+
+        // Função para disparar fogos de artifício (simulados com divs)
+        function fireFireworks() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff4500', '#32cd32', '#1e90ff'];
+            for (let i = 0; i < 50; i++) { // Vários fogos
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 50 + '%'; // Apenas na metade superior para não cobrir texto
+                    document.body.appendChild(firework);
+
+                    // Remover após animação
+                    setTimeout(() => {
+                        document.body.removeChild(firework);
+                    }, 1000);
+                }, Math.random() * 2000); // Espalhar ao longo de 2 segundos
+            }
+        }
+
+        // Função para atualizar a contagem regressiva
+        function updateCountdown() {
+            const now = new Date();
+            const timeLeft = targetTime - now;
+
+            if (timeLeft <= 0) {
+                // Tempo acabou: esconder contagem, disparar fogos, iniciar frases flutuantes
+                document.getElementById('countdown').style.display = 'none';
+
+                // Disparar fogos de artifício no início
+                fireFireworks();
+
+                // Mostrar frases flutuantes a cada 14 segundos (uma por vez, de cima para baixo, sem sobreposição)
+                const phraseInterval = setInterval(() => {
+                    if (phraseIndex < phrases.length) {
+                        showFloatingPhrase(phrases[phraseIndex]);
+                        phraseIndex++;
+                    } else {
+                        clearInterval(phraseInterval);
+                        // Após todas as frases sumirem (última remove em 12s), esperar 2 segundos e mostrar mensagem final
+                        setTimeout(() => {
+                            const message = document.getElementById('message');
+                            message.style.display = 'block';
+                            setTimeout(() => message.classList.add('show'), 100); // Fade-in gradual
+                        }, 4000);
+                    }
+                }, 8000); // Intervalo de 14 segundos (maior que 12s para evitar sobreposição)
+
+                return;
+            }
+
+            // Calcular segundos restantes
+            const seconds = Math.ceil(timeLeft / 1000);
+
+            // Atualizar o texto da contagem
+            document.getElementById('countdown').innerHTML = `Contagem regressiva: ${seconds} segundos`;
+        }
+
+        // Atualizar a cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Chamada inicial
+    </script>
+</body>
+</html>
